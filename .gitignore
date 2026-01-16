@@ -1,0 +1,15 @@
+# Jira credentials - DO NOT COMMIT
+.env.jira
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
