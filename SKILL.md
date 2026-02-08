@@ -1,6 +1,12 @@
 ---
 name: jira-integration
-description: "Agent Skill: Comprehensive Jira integration through lightweight Python scripts. AUTOMATICALLY TRIGGER when user mentions Jira URLs like 'https://jira.*/browse/*', 'https://*.atlassian.net/browse/*', or issue keys like 'PROJ-123'. Use when searching issues (JQL), getting/updating issue details, creating issues, transitioning status, adding comments, logging worklogs, managing sprints and boards, creating issue links, or formatting Jira wiki markup. If authentication fails, offer to configure credentials interactively. Supports both Jira Cloud and Server/Data Center with automatic authentication detection. By Netresearch."
+description: >
+  Jira integration through Python CLI scripts. AUTOMATICALLY TRIGGER when user
+  mentions Jira URLs (https://jira.*/browse/*, https://*.atlassian.net/browse/*),
+  issue keys like PROJ-123, or keywords: Jira issue, Jira ticket, search Jira,
+  Jira工单, 问题跟踪, 任务管理. Use for: search issues (JQL), get/update issues,
+  create issues, transition status, add comments, log worklogs, manage sprints/boards,
+  create issue links, format Jira wiki markup. Supports Jira Cloud and Server/Data Center.
 ---
 
 # Jira Integration Skill
