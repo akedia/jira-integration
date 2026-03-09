@@ -1,12 +1,20 @@
 ---
 name: jira-integration
 description: >
-  Jira integration through Python CLI scripts. AUTOMATICALLY TRIGGER when user
-  mentions Jira URLs (https://jira.*/browse/*, https://*.atlassian.net/browse/*),
-  issue keys like PROJ-123, or keywords: Jira issue, Jira ticket, search Jira,
-  Jira工单, 问题跟踪, 任务管理. Use for: search issues (JQL), get/update issues,
-  create issues, transition status, add comments, log worklogs, manage sprints/boards,
-  create issue links, format Jira wiki markup. Supports Jira Cloud and Server/Data Center.
+  Jira integration through Python CLI scripts. Supports Jira Cloud and Server/Data Center.
+
+  TRIGGER when ANY of these conditions are met:
+  - User provides a Jira URL (e.g. https://jira.example.com/browse/PROJ-123, https://company.atlassian.net/browse/ABC-45)
+  - User references a Jira issue key matching the pattern [A-Z]+-[0-9]+ in a Jira context (e.g. "look up PROJ-123", "update NRS-4167 in Jira")
+  - User explicitly asks to search, create, update, or transition Jira issues/tickets
+  - User asks to log work, manage sprints/boards, or add comments in Jira
+  - User asks to format content in Jira wiki markup
+
+  NOT for:
+  - Generic project management questions without a Jira URL or issue key (e.g. "how do I track tasks?")
+  - GitHub Issues, Linear, Trello, Asana, or other non-Jira issue trackers
+  - Strings that look like issue keys but appear in non-Jira contexts (e.g. variable names, Git branch names)
+  - General Atlassian account or billing questions
 ---
 
 # Jira Integration Skill
@@ -15,12 +23,12 @@ Comprehensive Jira integration through lightweight Python CLI scripts.
 
 > **Note:** Run scripts from `skills/jira-communication/`, or use full paths from repo root.
 
-## Auto-Trigger Patterns
+## Trigger Patterns
 
-**AUTOMATICALLY ACTIVATE** when user mentions:
+Activate when user provides:
 - **Jira URLs**: `https://jira.*/browse/*`, `https://*.atlassian.net/browse/*`
-- **Issue keys**: Pattern like `PROJ-123`, `NRS-4167`, `ABC-1`
-- **Keywords**: "Jira issue", "Jira ticket", "search Jira"
+- **Issue keys in Jira context**: Pattern like `PROJ-123`, `NRS-4167`, `ABC-1` when the user is clearly referring to Jira
+- **Explicit Jira requests**: "search Jira for...", "create a Jira ticket", "update the Jira issue"
 
 ## Authentication Failure Handling
 
